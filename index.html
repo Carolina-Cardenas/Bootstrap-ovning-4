@@ -11,7 +11,185 @@
   </head>
 
   <body>
-    <button type="button" class="btn btn-primary m-3">Test Bootstrap</button>
+    <header class="bg-dark text-white py-2 px-3">
+      <span class="fs-5 fw-bold">SmartParking Admin</span>
+    </header>
+    <div class="container-fluid">
+      <div class="row">
+        <nav class="col-12 col-md-3 bg-light p-3" aria-label="Huvudmeny">
+          <ul class="nav nav-pills flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#"
+                >Översikt (Dashboard)</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#">Kameravyer</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#">Prisinställningar</a>
+            </li>
+          </ul>
+        </nav>
+        <main class="col-12 col-md-9 p-4">
+          <h1 class="h3">Garageplan A – Status</h1>
+          <ul class="row g-3 mb-4 list-unstyled" aria-label="Nyckeltal">
+            <li class="col-12 col-md-4">
+              <article
+                class="card card-body h-100 border-0 border-start border-4 border-primary shadow-sm"
+              >
+                <h2 class="h6 text-uppercase text-secondary">Intäkter idag</h2>
+                <p class="fs-3 fw-bold mb-0">4 500 kr</p>
+              </article>
+            </li>
+
+            <li class="col-12 col-md-4">
+              <article
+                class="card card-body h-100 border-0 border-start border-4 border-primary shadow-sm"
+              >
+                <h2 class="h6 text-uppercase text-secondary">
+                  Aktuell beläggning
+                </h2>
+                <p class="fs-3 fw-bold mb-0">87%</p>
+              </article>
+            </li>
+
+            <li class="col-12 col-md-4">
+              <article
+                class="card card-body h-100 flex-row flex-wrap justify-content-between align-content-start align-items-start border-0 border-start border-4 border-danger shadow-sm"
+              >
+                <h2 class="h6 text-uppercase text-secondary">
+                  Felanmälda rutor
+                </h2>
+                <span class="badge bg-danger">Åtgärd krävs</span>
+                <p class="fs-3 fw-bold mb-0 w-100">1 st</p>
+              </article>
+            </li>
+          </ul>
+          <section class="mb-4" aria-labelledby="aktivitet-rubrik">
+            <h2 class="h5" id="aktivitet-rubrik">Senaste aktivitet</h2>
+
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle">
+                <caption class="visually-hidden">
+                  De fem senaste parkeringarna
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Reg-nr</th>
+                    <th scope="col">Tidpunkt (In)</th>
+                    <th scope="col">Ruta</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">ABC-123</th>
+                    <td>14:22</td>
+                    <td>Ruta 04</td>
+                    <td><span class="badge text-bg-success">Aktiv</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">XYZ-987</th>
+                    <td>14:05</td>
+                    <td>Ruta 19</td>
+                    <td><span class="badge text-bg-success">Aktiv</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">KML-442</th>
+                    <td>13:58</td>
+                    <td>Ruta 12</td>
+                    <td>
+                      <span class="badge text-bg-secondary">Avslutad</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LZX-757</th>
+                    <td>11:23</td>
+                    <td>Ruta 11</td>
+                    <td><span class="badge text-bg-success">Aktiv</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ULL-147</th>
+                    <td>10:57</td>
+                    <td>Ruta 01</td>
+                    <td><span class="badge text-bg-success">Aktiv</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="fel-rubrik">
+            <h2 class="h5" id="fel-rubrik">Aktuella felanmälningar</h2>
+
+            <article
+              class="card card-body flex-md-row justify-content-between align-items-md-center gap-2"
+            >
+              <p class="mb-0">
+                <strong class="text-danger">Ruta 14:</strong>
+                Laddstolpe ur funktion (Kortslutning).
+              </p>
+              <button
+                type="button"
+                class="btn btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#atgardModal"
+              >
+                Markera som åtgärdad
+              </button>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+    <footer class="bg-dark text-white text-center py-2">
+      <small>© 2026 SmartParking AB — Internkontroll</small>
+    </footer>
+
+    <div
+      class="modal fade"
+      id="atgardModal"
+      tabindex="-1"
+      aria-labelledby="atgardModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="atgardModalLabel">
+              Bekräfta åtgärd
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Stäng"
+            ></button>
+          </div>
+          <div class="modal-body">
+            Vill du markera denna ruta som reparerad?
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Stäng
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              data-bs-dismiss="modal"
+            >
+              Bekräfta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
